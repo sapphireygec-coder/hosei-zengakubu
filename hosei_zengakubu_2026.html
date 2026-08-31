@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>法政大学2026年度（T日程）英語入試 重要構文ビジュアル｜問題Ⅰ・Ⅱ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0d0f14;
+    --bg-card:#141720;
+    --bg-panel:#1a1e2a;
+    --border-dim:#2a2f3e;
+
+    --hosei-navy:#002B5C;
+    --hosei-orange:#FF6600;
+    --glow-navy:rgba(0,43,92,0.35);
+    --glow-orange:rgba(255,102,0,0.25);
+
+    --text-main:#e8e4dc;
+    --text-sub:#9a9589;
+    --text-dim:#6a6560;
+
+    --s-color:#ff8a5c;
+    --v-color:#5ba4f5;
+    --o-color:#f5d76e;
+    --c-color:#6bc98a;
+    --adv-color:#bb9df2;
+    --adj-color:#f28fb0;
+    --noun-clause:#6fc3ff;
+    --adj-clause:#f28fb0;
+    --adv-clause:#bb9df2;
+
+    --red-label:#e2694f;
+    --green-label:#6bc98a;
+    --orange-label:#ff9d5c;
+    --blue-label:#5ba4f5;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background-color:var(--bg-deep);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 50% -10%, var(--glow-navy) 0%, transparent 60%),
+      radial-gradient(ellipse 700px 400px at 100% 20%, var(--glow-orange) 0%, transparent 55%);
+    color:var(--text-main);
+    font-family:'Zen Maru Gothic', sans-serif;
+    padding:0 0 60px;
+  }
+  .en{ font-family:'Times New Roman', Times, serif; }
+  .container{ max-width:1100px; margin:0 auto; }
+
+  /* ---- Header ---- */
+  .header{
+    background:linear-gradient(135deg, var(--hosei-navy) 0%, var(--hosei-orange) 100%);
+    color:#fff;
+    padding:42px 30px;
+    text-align:center;
+  }
+  .header .eyebrow{ font-size:0.95em; letter-spacing:.06em; opacity:.92; margin-bottom:6px; }
+  .header h1{ font-size:1.85em; font-weight:900; text-shadow:1px 1px 4px rgba(0,0,0,0.35); }
+  .header .subtitle{ margin-top:12px; font-size:0.92em; opacity:.95; }
+
+  /* ---- Legend ---- */
+  .legend{
+    background:var(--bg-card);
+    border:1px solid var(--border-dim);
+    border-radius:12px;
+    padding:22px 25px;
+    margin:24px 20px;
+  }
+  .legend h3{ margin-bottom:14px; color:var(--hosei-orange); font-size:1.1em; letter-spacing:.03em; }
+  .legend-items{ display:flex; flex-wrap:wrap; gap:12px 18px; }
+  .legend-item{ display:flex; align-items:center; gap:7px; font-size:0.9em; }
+  .swatch{ width:26px; height:18px; border-radius:4px; }
+
+  /* ---- Sentence Block ---- */
+  .sentence-block{
+    margin:22px 20px;
+    background:var(--bg-card);
+    border:1px solid var(--border-dim);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .sentence-num{
+    background:linear-gradient(90deg, var(--hosei-navy), var(--hosei-orange));
+    color:#fff;
+    padding:12px 22px;
+    font-size:1.08em;
+    font-weight:700;
+  }
+
+  /* ---- Controls ---- */
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:16px 24px 4px;
+    background:rgba(255,255,255,0.02);
+    border-bottom:1px solid var(--border-dim);
+  }
+  .ctrl-btn{
+    font-family:'Zen Maru Gothic', sans-serif;
+    font-size:0.82em;
+    font-weight:700;
+    color:var(--text-sub);
+    background:var(--bg-panel);
+    border:1px solid var(--border-dim);
+    border-radius:20px;
+    padding:7px 14px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .ctrl-btn:hover{ border-color:var(--hosei-orange); color:#fff; }
+  .ctrl-btn.active{
+    background:var(--hosei-orange);
+    border-color:var(--hosei-orange);
+    color:#1a1000;
+  }
+  .ctrl-btn.clause-toggle.active{
+    background:var(--hosei-navy);
+    border-color:var(--hosei-navy);
+    color:#fff;
+  }
+  .ctrl-sep{ width:1px; background:var(--border-dim); margin:2px 4px; }
+
+  .english-sentence{
+    font-size:1.18em;
+    line-height:2.05;
+    padding:22px 26px 26px;
+    color:var(--text-main);
+  }
+
+  /* --- Layer word coloring: default = white text --- */
+  .w{ color:var(--text-main); transition:color .2s ease; }
+
+  /* Layer 1: S / V */
+  .lv1 .w.S{ color:var(--s-color); font-weight:700; }
+  .lv1 .w.V{ color:var(--v-color); font-weight:700; }
+
+  /* Layer 2 (includes Layer1): + O / C */
+  .lv2 .w.S{ color:var(--s-color); font-weight:700; }
+  .lv2 .w.V{ color:var(--v-color); font-weight:700; }
+  .lv2 .w.O{ color:var(--o-color); font-weight:700; }
+  .lv2 .w.C{ color:var(--c-color); font-weight:700; }
+
+  /* Layer 3 (includes Layer1+2): + ADJ phrase / ADV phrase */
+  .lv3 .w.S{ color:var(--s-color); font-weight:700; }
+  .lv3 .w.V{ color:var(--v-color); font-weight:700; }
+  .lv3 .w.O{ color:var(--o-color); font-weight:700; }
+  .lv3 .w.C{ color:var(--c-color); font-weight:700; }
+  .lv3 .w.ADJP{ color:var(--adj-color); font-style:italic; }
+  .lv3 .w.ADVP{ color:var(--adv-color); font-style:italic; }
+
+  /* Clause underline layer — independent toggle */
+  .clauses-on .cl-N{ border-bottom:2px solid var(--noun-clause); padding-bottom:1px; }
+  .clauses-on .cl-A{ border-bottom:2px dashed var(--adj-clause); padding-bottom:1px; }
+  .clauses-on .cl-D{ border-bottom:2px dotted var(--adv-clause); padding-bottom:1px; }
+
+  .section-label{
+    font-weight:700;
+    font-size:0.98em;
+    padding:13px 26px;
+    letter-spacing:.02em;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    user-select:none;
+    transition:filter .15s ease;
+  }
+  .section-label:hover{ filter:brightness(1.15); }
+  .section-label::after{
+    content:'+';
+    font-size:1.2em;
+    font-weight:400;
+    line-height:1;
+    transition:transform .2s ease;
+  }
+  .section-label.open::after{ content:'−'; }
+
+  .label-koko{ color:var(--red-label); border-top:2px solid var(--red-label); background:rgba(226,105,79,0.08); }
+  .label-logical{ color:var(--blue-label); border-top:2px solid var(--blue-label); background:rgba(91,164,245,0.08); }
+  .label-ja{ color:var(--text-sub); border-top:2px solid var(--border-dim); background:rgba(255,255,255,0.02); }
+
+  .section-body{
+    font-size:0.97em;
+    line-height:1.9;
+    color:var(--text-main);
+    max-height:0;
+    overflow:hidden;
+    padding:0 26px;
+    transition:max-height .25s ease, padding .25s ease;
+  }
+  .section-body.alt{ background:rgba(255,255,255,0.015); }
+  .section-body.open{
+    max-height:600px;
+    padding:16px 26px 22px;
+  }
+
+  .vocab-item{ margin:6px 0; font-size:0.93em; color:var(--text-main); }
+  .vocab-word{ font-weight:700; color:var(--o-color); }
+
+  .success-guide{
+    background:var(--bg-panel);
+    border:1px solid var(--border-dim);
+    color:var(--text-main);
+    padding:36px 30px;
+    margin:24px 20px 0;
+    border-radius:16px;
+  }
+  .success-guide h2{ font-size:1.4em; margin-bottom:26px; text-align:center; color:#fff; border-bottom:1px solid var(--border-dim); padding-bottom:16px; }
+  .success-section{ margin:20px 0; background:rgba(255,255,255,0.03); border:1px solid var(--border-dim); padding:18px 20px; border-radius:10px; }
+  .success-section h3{ font-size:1.08em; margin-bottom:12px; color:var(--hosei-orange); }
+  .success-section ul{ margin-left:20px; }
+  .success-section li{ margin:8px 0; line-height:1.75; font-size:0.94em; }
+
+  @media (max-width:600px){
+    .header h1{ font-size:1.35em; }
+    .sentence-num, .english-sentence, .section-label, .section-body, .controls{ padding-left:18px; padding-right:18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="eyebrow">法政大学 2026年度（T日程）英語入試</div>
+    <h1>重要構文ビジュアル｜問題Ⅰ・Ⅱ</h1>
+    <p class="subtitle">「ここが重要！」×「ロジカル・アイ」で読み解く5文型分析</p>
+  </div>
+
+  <div class="legend">
+    <h3>🎨 色分けの凡例（各CASEのボタンで段階表示）</h3>
+    <div class="legend-items">
+      <div class="legend-item"><div class="swatch" style="background:var(--s-color);"></div><span><strong>S (主語)</strong></span></div>
+      <div class="legend-item"><div class="swatch" style="background:var(--v-color);"></div><span><strong>V (動詞)</strong></span></div>
+      <div class="legend-item"><div class="swatch" style="background:var(--o-color);"></div><span><strong>O (目的語)</strong></span></div>
+      <div class="legend-item"><div class="swatch" style="background:var(--c-color);"></div><span><strong>C (補語)</strong></span></div>
+      <div class="legend-item"><div class="swatch" style="background:var(--adj-color);"></div><span>形容詞句</span></div>
+      <div class="legend-item"><div class="swatch" style="background:var(--adv-color);"></div><span>副詞句</span></div>
+      <div class="legend-item"><div class="swatch" style="background:var(--noun-clause); height:4px; align-self:center;"></div><span>名詞節（下線）</span></div>
+      <div class="legend-item"><div class="swatch" style="background:var(--adj-clause); height:4px; align-self:center;"></div><span>形容詞節（破線）</span></div>
+      <div class="legend-item"><div class="swatch" style="background:var(--adv-clause); height:4px; align-self:center;"></div><span>副詞節（点線）</span></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <h3>📘 問題Ⅰ｜MOOCsと大学教育の未来</h3>
+    <div class="legend-items">
+      <div class="legend-item"><span style="color:var(--text-sub); font-size:0.92em;">MITのOpenCourseWareに始まる教育技術の進化と、その中で変わらない「人間らしい学び」の価値を論じた文章から、重要構文を5つ選びました。</span></div>
+    </div>
+  </div>
+
+  <!-- ============ CASE 1 ============ -->
+  <div class="sentence-block" data-case="1">
+    <div class="sentence-num">CASE 1｜SV - MITの功績（受動態＋動名詞）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">MIT's creation of OpenCourseWare</span> <span class="w V">is credited</span> <span class="w ADVP">with sparking a global movement to make educational resources</span> <span class="w C">free to access, adapt, and redistribute</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      <strong>be credited with doing</strong>「～したことで評価される」という受動態イディオムが軸。with以下は副詞句として動詞 is credited を修飾している点に注意。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      文の骨格は SV（MIT's creation of OpenCourseWare / is credited）だけ。with sparking...以下は「功績の中身」を説明する副詞のかたまりで、その中にさらに make O C（educational resources を free にする）という入れ子のSVOC構造がある。骨格→修飾の順で読むと迷わない。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      MITのOpenCourseWareの創設は、教育資源を自由にアクセス・適応・再配布できるようにする世界的な運動を引き起こしたことで評価されている。
+      <div class="vocab-item"><span class="vocab-word en">be credited with doing</span> - ～の功績があるとされる</div>
+      <div class="vocab-item"><span class="vocab-word en">spark</span> - 引き起こす、火をつける</div>
+    </div>
+  </div>
+
+  <!-- ============ CASE 2 ============ -->
+  <!-- ============ CASE 2 ============ -->
+  <div class="sentence-block" data-case="2">
+    <div class="sentence-num">CASE 2｜SV - 新技術への興奮（Paragraph3, ll.2-3）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w V">Think of</span> <span class="cl-N">how excited <span class="w S">people</span> <span class="w V">were</span> <span class="cl-D">when <span class="w S">the book, the radio, and the television</span> <span class="w V">first entered</span> <span class="w O">their lives</span></span></span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      冒頭の Think of は命令文で、of の目的語として <strong>how excited people were</strong> という感嘆的な間接疑問（名詞節）が続く。how excited は「どれほど興奮していたか」という程度を表す疑問副詞句で、how+形容詞のセットのままSVCの補語 excited の前に出た倒置的な語順であることを見抜くのが第一関門。when節（副詞節）は「その興奮がいつのことだったか」を具体的に示す。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      この文は精読すると Think of ＋ O（how excited people were）という第3文型の骨格しか持たない、実はシンプルな構造。ただし目的語Oの中身が「how＋形容詞＋S＋V」という間接疑問文になっているため、初見では複雑に見える。when節はさらにその内部に埋め込まれた副詞節で、the book, the radio, and the television という3つの主語が V（entered）を共有する並列構造になっている。骨格→中の疑問文→さらにその中のwhen節、という三重の入れ子を、外側から一枚ずつ剥がして読むのがコツ。法政大学の受験生は、この「how＋形容詞」が疑問詞ではなく感嘆的に使われるケースに弱いため、how excited=「なんと興奮していたことか」という感覚を持てるかどうかが得点差になりやすい。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      本や、ラジオや、テレビが初めて人々の生活に入ってきたとき、人々がどれほど興奮していたかを考えてみてほしい。
+      <div class="vocab-item"><span class="vocab-word en">think of ~</span> - ～について考える、～を思い浮かべる</div>
+      <div class="vocab-item"><span class="vocab-word en">how excited S was/were</span> - Sがどれほど興奮していたか（間接疑問・感嘆用法）</div>
+      <div class="vocab-item"><span class="vocab-word en">enter one's life</span> - （物事が）人の生活に入り込む、普及する</div>
+    </div>
+  </div>
+
+  <!-- ============ CASE 3 ============ -->
+  <div class="sentence-block" data-case="3">
+    <div class="sentence-num">CASE 3｜SVC - 学びの本質（Paragraph4, ll.5-9）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">Student experiences in schools and universities</span> <span class="w V">aren't</span> only <span class="w C">about mastering a particular body of domain knowledge and acquiring cognitive skills such as problem solving</span>. <span class="w S">They</span> <span class="w V">are</span> also — and more importantly — <span class="w C">about interpersonal social experiences, such as collaboration, leadership, friendship, and apprenticeship</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      not only A but also B の変形にあたる「not only A. They are also B」という2文構成に注目。1文目の否定（aren't only）と2文目の also が呼応し、「Aだけではない、Bでもある」という対比構造を作っている。about mastering... と about interpersonal... がそれぞれ補語（動名詞句・名詞句）として並ぶSVC構文。such as に続く並列名詞（collaboration, leadership, friendship, apprenticeship）を正確に区切って数えられるかも重要。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      2文にまたがる対比構造だが、骨格はどちらも S＋V＋C（SVC）で共通している。1文目の主語 Student experiences と2文目の主語 They（＝Student experiences）が同一物を指していることに気づけば、「学生の経験は知識やスキルの習得だけではなく、人間関係の経験でもある」という対比が一気につながる。also の前に and more importantly という挿入句（副詞句）が入っているのは、筆者が「後者の方がむしろ重要だ」と強調するための仕掛け。法政大学の受験生は、この挿入句によって also の位置が離れてしまい、文の骨格を見失いやすいので、いったん挿入句を（　）に入れて They are also about ... とシンプルに読み直す練習が有効。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      学校や大学における学生の経験は、特定の専門知識を習得したり、問題解決のような認知的スキルを身につけたりすることだけではない。それらはまた——そしてより重要なことに——協働、リーダーシップ、友情、実習といった対人的な社会的経験についてのものでもある。
+      <div class="vocab-item"><span class="vocab-word en">not only A. ~ also B</span> - Aだけでなく、Bでもある（対比の強調構造）</div>
+      <div class="vocab-item"><span class="vocab-word en">domain knowledge</span> - （特定分野の）専門知識</div>
+      <div class="vocab-item"><span class="vocab-word en">apprenticeship</span> - 実習、見習い</div>
+    </div>
+  </div>
+
+  <!-- ============ CASE 4 ============ -->
+  <div class="sentence-block" data-case="4">
+    <div class="sentence-num">CASE 4｜SV - 譲歩からの転換（Paragraph5, ll.1-2）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w ADVP">Having said that</span>, <span class="w S">I</span> still <span class="w V">recognize</span> <span class="cl-N">that technologies have had far-reaching impacts on teachers and physical schools</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      文頭の Having said that は分詞構文の慣用表現で「そうは言ったものの」という譲歩の意味を持つ副詞句。この一語（実質は句）が、直前の段落（MOOCsの限界を述べた内容）と、この文以降（技術の影響を認める内容）とをつなぐ論理の蝶番になっている。still（それでも）も、その譲歩のニュアンスを補強するシグナル語。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格は I recognize that ~ というシンプルなSVO（thatは名詞節）だが、この文の真の役割は文法よりも「論の流れ」にある。Having said that は、前段落で展開した「MOOCsは万能ではない」という主張を一旦受け止めた上で、「とはいえ技術の影響は大きい」と話を転換するディスコースマーカー。法政大学の受験生は単語や構文は取れても、こうした一語の副詞句が文章全体の論理構造（譲歩→再主張）を担っていることを見落としがちなので、Having said that＝But/However の仲間だと機械的に覚えておくと、空所補充や内容一致問題で威力を発揮する。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      そうは言ったものの、私は依然として、テクノロジーが教師や実際の学校に対して広範囲にわたる影響を及ぼしてきたことを認めている。
+      <div class="vocab-item"><span class="vocab-word en">having said that</span> - そうは言ったものの（譲歩の分詞構文）</div>
+      <div class="vocab-item"><span class="vocab-word en">far-reaching</span> - 広範囲に及ぶ、影響の大きい</div>
+      <div class="vocab-item"><span class="vocab-word en">recognize that ~</span> - ～ということを認める</div>
+    </div>
+  </div>
+
+  <!-- ============ CASE 5 ============ -->
+  <div class="sentence-block" data-case="5">
+    <div class="sentence-num">CASE 5｜SVO - ブレンデッド・ラーニング（Paragraph5, ll.2-3／設問対応）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">The voluminous amount of MOOC content</span> <span class="w V">enables</span> <span class="w O">"blended learning"</span> <span class="cl-A">where a student learns <span class="w ADVP">partly in traditional classrooms and partly through online learning activities</span></span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      この文はそのまま本文中の該当箇所であり、設問にも直接関わる重要文。主語 The voluminous amount of MOOC content を「MOOCコンテンツの膨大な量」と直訳で止めず、「MOOCの教材が大量にあること」という現象として捉え直すと、後ろの enables（可能にする）と自然につながる。関係副詞 where は場所ではなく、blended learning という「学び方の場面」を先行詞にしている点が最重要ポイント。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格はS enables O（第3文型）のみ。where以下は形容詞節としてblended learningの中身を説明しており、partly A and partly B（部分的にA、部分的にB）という対称的な並列構造が、blended（＝混合された）というキーワードの意味を具体的に裏付けている。法政大学のこの設問では、この文と同じ段落にある "flipped classes" の説明文（学生が家で講義を視聴し、教室では宿題に取り組む）とセットで、内容一致問題の正誤判定に使われる。「教室で一部・オンラインで一部」という構造を正確に押さえておかないと、設問の選択肢にある巧妙な言い換え（例：授業内容そのものを混同させる選択肢）に引っかかりやすいので要注意。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      MOOCコンテンツの膨大な量は、学生が従来の教室で部分的に学び、オンライン学習活動を通じて部分的に学ぶ「ブレンデッド・ラーニング」を可能にする。
+      <div class="vocab-item"><span class="vocab-word en">voluminous</span> - 膨大な、大量の</div>
+      <div class="vocab-item"><span class="vocab-word en">enable</span> - 可能にする</div>
+      <div class="vocab-item"><span class="vocab-word en">blended learning</span> - ブレンデッド・ラーニング（対面とオンラインの混合型学習）</div>
+    </div>
+  </div>
+
+  <!-- ============ CASE 6 ============ -->
+  <div class="sentence-block" data-case="6">
+    <div class="sentence-num">CASE 6｜SVC - 繰り返される警戒論（whether節＋現在完了受動態）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">MOOCs</span> <span class="w V">have sparked</span> <span class="w O">debates</span> <span class="cl-A">about whether they will replace teachers and physical schools</span>, but <span class="w S">this</span> <span class="w V">is</span> <span class="w C">an alarm</span> <span class="cl-A">that has been sounded before with other new technologies</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      about の目的語となる <strong>whether節</strong>（～かどうか）と、alarm を修飾する関係代名詞 <strong>that節</strong>（has been sounded＝現在完了の受動態）という、2つの節が1文に同居している。「MOOCsは教師や学校に取って代わるのか」という不安（whether節の内容）そのものが、「以前にも鳴らされたことのある警鐘」（that節の内容）だと位置づけ直す、論の視点が一段上がる文。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      前半 MOOCs have sparked debates about whether ~（SVO、about以下は前置詞＋名詞節）と、後半 this is an alarm that ~（SVC、関係代名詞節が補語alarmを修飾）が、butで対比的に結ばれている。前半が「危機感」を提示し、後半がその危機感を「歴史的に繰り返されてきたパターンの一つに過ぎない」と相対化する、論説文特有の「主張→視点の転換」の型。has been sounded（鳴らされてきた）という現在完了受動態は、「過去から現在まで繰り返し起きてきたこと」を示し、次段落以降で語られる書物・ラジオ・テレビの例へとつながる伏線になっている。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      MOOCsは、それらが教師や実際の学校に取って代わるのかどうかについての議論を引き起こしてきたが、これは他の新しい技術についても以前から鳴らされてきた警鐘なのである。
+      <div class="vocab-item"><span class="vocab-word en">spark debates about whether ~</span> - ～かどうかについての議論を引き起こす</div>
+      <div class="vocab-item"><span class="vocab-word en">sound an alarm</span> - 警鐘を鳴らす</div>
+      <div class="vocab-item"><span class="vocab-word en">has been done（現在完了受動態）</span> - （過去から現在にかけて繰り返し）～されてきた</div>
+    </div>
+  </div>
+
+  <!-- ============ CASE 7 ============ -->
+  <div class="sentence-block" data-case="7">
+    <div class="sentence-num">CASE 7｜SVO - 新技術が生む興奮（becauseの中の動詞共有構造）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">Every generation of new technology</span> <span class="w V">brings</span> <span class="w O">excitement</span> <span class="cl-D">because it changes and improves human experience</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      because節の中で、主語 it（＝new technology）に対して <strong>changes と improves という2つの動詞</strong>が並列され、共通の目的語 human experience を1つだけ後ろに置く（changes O and improves O のOをまとめた形）という省略構造がポイント。動詞が2つ並ぶと、目的語も2つあると錯覚しやすいので注意。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格は Every generation of new technology brings excitement（SVO）というシンプルな第3文型。because以下は理由を示す副詞節で、it changes and improves human experience という並列動詞構造を持つ。この文はこの後に続く「本・ラジオ・テレビへの興奮」「MOOCsへの興奮」という一連の具体例（Think of how excited...のCASE2につながる）を導入する、段落冒頭のトピックセンテンスとして機能している。抽象的な一般論（Every generation...）→ 具体例の列挙、という論説文の典型的な展開パターンを意識すると、後続の文章とのつながりが見えやすくなる。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      新しい技術のあらゆる世代は、人間の経験を変え、向上させるがゆえに、興奮をもたらす。
+      <div class="vocab-item"><span class="vocab-word en">bring excitement</span> - 興奮をもたらす</div>
+      <div class="vocab-item"><span class="vocab-word en">change and improve O（動詞の並列）</span> - Oを変化させ、向上させる</div>
+      <div class="vocab-item"><span class="vocab-word en">human experience</span> - 人間の経験</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 問題Ⅱ：Moon Javaid / HappyOrNot（サンフランシスコ・フォーティナイナーズ） -->
+  <!-- ============================================================ -->
+  <div class="legend" style="margin-top:34px;">
+    <h3>🏈 問題Ⅱ｜Moon Javaidとリアルタイム・フィードバックの物語</h3>
+    <div class="legend-items">
+      <div class="legend-item"><span style="color:var(--text-sub); font-size:0.92em;">サンフランシスコ・フォーティナイナーズの戦略責任者が、ファンの不満をリアルタイムで解消する仕組みを作り上げるまでの物語から、重要構文を5つ選びました。</span></div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅱ CASE 1 ============ -->
+  <div class="sentence-block" data-case="2-1">
+    <div class="sentence-num">問題Ⅱ CASE 1｜SVO - 駐車場への不満（Paragraph1, ll.4-5）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">Fans</span> often <span class="w V">complained</span>, for example, <span class="w ADVP">about</span> <span class="cl-N">how long it took to get out of the parking lot after a game</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      about の目的語として <strong>how long it took to do</strong>（～するのにどれくらい時間がかかったか）という間接疑問（名詞節）が続く、大学入試頻出の時間表現構文。it takes（took）+時間+to do「～するのに（時間が）かかる」の it が形式主語であることと、how longがその時間の長さを尋ねる疑問副詞であることの二重構造を理解できるかがポイント。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格は Fans complained about O（第3文型、about以下が前置詞の目的語＝名詞節）。O の中身が how long it took to get out of the parking lot「駐車場から出るのにどれくらい時間がかかるか」という間接疑問文になっている。it takes 時間 to do の it は「漠然とした状況」を指す形式主語であり、真の主語ではない点に注意。法政大学の並べ替え問題（整序問題）はこの it takes 構文を頻出させるため、howの直後に来るのが形容詞・副詞（long, muchなど）であり、その後に S(it) V(took) がセットで続く、という語順の型を暗記しておくと得点に直結する。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      ファンたちはしばしば、例えば試合後に駐車場から出るのにどれくらい時間がかかるかについて不満を訴えた。
+      <div class="vocab-item"><span class="vocab-word en">complain about ~</span> - ～について不満を言う</div>
+      <div class="vocab-item"><span class="vocab-word en">it takes(took) 時間 to do</span> - ～するのに（時間が）かかる</div>
+      <div class="vocab-item"><span class="vocab-word en">get out of ~</span> - ～から出る</div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅱ CASE 2 ============ -->
+  <div class="sentence-block" data-case="2-2">
+    <div class="sentence-num">問題Ⅱ CASE 2｜SVC - 建物の限界（Paragraph11, l.6）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">Buildings</span> just <span class="w V">aren't</span> <span class="w C">meant to be shocked like that</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      <strong>be meant to do</strong>「～することになっている、～するようには作られていない（否定形の場合）」という受動態イディオムが軸。さらに to be shocked という受動態の不定詞が入れ子になっており、「（建物が）衝撃を受けるように作られてはいない」という二重の受動構造になっている点が最大の難所。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格はS＋V＋C（Buildings aren't meant）のシンプルなSVC構文。しかし補語 meant の中に to be shocked という受動の不定詞が組み込まれているため、「建物は」「（衝撃を与えられることを）意図されていない」という二段階の受動の意味を一文で処理しなければならない。like that（あのように）は、直前の文脈（一度に大量の人が押し寄せる様子）を指す副詞句で、これを正しく前方参照できるかどうかも読解のポイント。法政大学の受験生は be meant to do を「～するつもりだ」という能動的な意味と混同しやすいが、ここでは「本来そのように設計されていない」という否定的なニュアンスで使われていることに注意。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      建物はそもそも、あのような衝撃を受けるようには作られていない。
+      <div class="vocab-item"><span class="vocab-word en">be meant to do</span> - ～するように意図されている、～することになっている</div>
+      <div class="vocab-item"><span class="vocab-word en">shock</span> - （建物や設備に）衝撃・負荷を与える</div>
+      <div class="vocab-item"><span class="vocab-word en">like that</span> - あのように（前文の内容を指す）</div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅱ CASE 3 ============ -->
+  <div class="sentence-block" data-case="2-3">
+    <div class="sentence-num">問題Ⅱ CASE 3｜SV - 諦めない姿勢（Paragraph14, ll.3-4）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w ADVP">After fruitless investigations</span>, <span class="w S">they</span> <span class="w V">gave up</span>, but <span class="w S">the red alerts</span> <span class="w V">kept coming</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      <strong>give up</strong>（諦める）と <strong>keep ~ing</strong>（～し続ける）という2つの基本熟語が、but によって対比的に並べられている点がポイント。「人間は諦めたが、システム（アラート）は諦めなかった」という皮肉めいた対比が、この物語のクライマックス（原因不明のミステリーの解明）への伏線になっている。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      構造としては they gave up（SV）と the red alerts kept coming（SVC的な進行）という2つの独立節が but で対等に結ばれた重文（並列文）。前半の主語 they（スタッフ）と後半の主語 the red alerts（赤いアラート＝システム）が対照的に置かれ、「人間の努力は尽きたが、システムからの警告だけは尽きなかった」という論理の緊張を生んでいる。keep ~ing の ~ing は現在分詞で、kept という過去形の後ろに続く形（V+doing）。この文単体では単純に見えるが、before/after関係や文脈上の「まだ問題が解決していない」というサスペンスを支える構文として、法政大学のような物語文読解では頻出のパターン。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      実りのない調査の末、彼らは諦めたが、赤いアラートは鳴り続けた。
+      <div class="vocab-item"><span class="vocab-word en">fruitless</span> - 実りのない、無駄な</div>
+      <div class="vocab-item"><span class="vocab-word en">give up</span> - 諦める</div>
+      <div class="vocab-item"><span class="vocab-word en">keep ~ing</span> - ～し続ける</div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅱ CASE 4 ============ -->
+  <div class="sentence-block" data-case="2-4">
+    <div class="sentence-num">問題Ⅱ CASE 4｜SVOC - Guidoからの挑戦（challenge A to do）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">Guido</span> <span class="w V">challenged</span> <span class="w O">Javaid</span> <span class="w C">to make improvements in real time</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      <strong>challenge A to do</strong>「Aに～するよう挑む・要求する」という、SVOC（第5文型）を作る動詞。challengeを「挑戦する」という自動詞的なイメージだけで覚えていると、この形（challenge＋人＋to不定詞）に対応できないため、他動詞としての語法を正確に押さえる必要がある。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格はS＋V＋O＋C（Guido challenged Javaid to make improvements）という第5文型。to make improvements in real time（リアルタイムで改善を行うこと）が、目的語Javaidの行動内容を示す補語の役割を果たしている。この文は物語の転換点にあたり、直前のGuidoの発言（"we've only got 10 shots a year to get this right"）という危機感から、この一文でJavaidに具体的な行動が突きつけられる、という因果関係で読むと文章全体の流れがつかみやすい。同様に人を目的語に取り、to不定詞を補語とする動詞（encourage/allow/enable/ask A to doなど）は、法政大学の読解問題で頻出の語法パターンとしてまとめて覚えておきたい。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      グイドはハヴァイドに、リアルタイムで改善を行うよう求めた。
+      <div class="vocab-item"><span class="vocab-word en">challenge A to do</span> - Aに～するよう挑む、要求する</div>
+      <div class="vocab-item"><span class="vocab-word en">make improvements</span> - 改善を行う</div>
+      <div class="vocab-item"><span class="vocab-word en">in real time</span> - リアルタイムで</div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅱ CASE 5 ============ -->
+  <div class="sentence-block" data-case="2-5">
+    <div class="sentence-num">問題Ⅱ CASE 5｜SVO - 頭の中で描いた未来図（picture doing＋分詞の後置修飾）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">He</span> <span class="w V">pictured</span> <span class="w ADVP">in his mind</span> <span class="w O">installing terminals</span> <span class="w ADJP">outside concession stands selling snacks and beverages</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      <strong>picture doing</strong>「～することを思い描く」という、動名詞を目的語に取る動詞のパターン。さらに installing terminals の後ろに続く outside concession stands selling snacks and beverages では、selling（分詞）が concession stands（売店）を後ろから修飾しており、動名詞と分詞という2種類の-ing形が1文の中で異なる役割を担っている点を見分ける必要がある。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格は He pictured O（SVO）で、Oにあたる installing terminals... が動名詞句。in his mind（頭の中で）は動詞pictureを修飾する副詞句で、動詞と目的語の間に割り込んでいる語順にまず慣れる必要がある。outside concession stands（売店の外に）という前置詞句の後ろに、selling snacks and beverages（軽食や飲み物を売る）という現在分詞句が続き、concession standsを修飾している。imagine/picture/enjoy/considerなど動名詞のみを目的語に取る動詞のグループは語法問題の定番であり、この文はそれを文脈の中で確認できる好例。この後に続く文（Inside bathrooms. Near the front gates.）が名詞句だけの断片的な文になっているのも、Javaidの頭の中に次々と設置場所が浮かんでいく高揚感を表現する文体上の工夫だと気づけると、より深い読解につながる。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      彼は、軽食や飲み物を売る売店の外に端末を設置することを頭の中で思い描いた。
+      <div class="vocab-item"><span class="vocab-word en">picture doing</span> - ～することを思い描く（動名詞を目的語に取る動詞）</div>
+      <div class="vocab-item"><span class="vocab-word en">concession stand</span> - （スタジアムなどの）売店</div>
+      <div class="vocab-item"><span class="vocab-word en">beverage</span> - 飲み物</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 問題Ⅲ：ヴィクトリア朝の労働時間の歴史 -->
+  <!-- ============================================================ -->
+  <div class="legend" style="margin-top:34px;">
+    <h3>🏭 問題Ⅲ｜ヴィクトリア朝の労働時間はどう変わったか</h3>
+    <div class="legend-items">
+      <div class="legend-item"><span style="color:var(--text-sub); font-size:0.92em;">「月曜はゆるく働き、木曜・金曜に埋め合わせる」という古い慣習から、労働時間短縮が生産性を下げなかったという歴史的発見までを描いた文章から、重要構文を3つ選びました。</span></div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅲ CASE 1 ============ -->
+  <div class="sentence-block" data-case="3-1">
+    <div class="sentence-num">問題Ⅲ CASE 1｜SV - 月曜のゆるい始業（Paragraph1, ll.9-12）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w ADVP">Once at their job</span>, <span class="w S">the average Victorian employee</span> <span class="w V">refused</span> <span class="w O">to work hard on the first day of the week</span>, <span class="w ADVP">preferring to work longer hours on a Thursday or Friday to make up for the more relaxed start</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      文末の <strong>preferring</strong> は分詞構文（付帯状況）で、「～した、そしてそれと同時に…することを好んだ」という、主節（refused to work hard）に付随する状況を表す。preferをそのまま動詞と捉えて「誰が」の主語を探しに行くと迷子になるので、-ing形＝分詞構文というシグナルをまず認識することが第一関門。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格は the average Victorian employee refused to work hard（SVO、不定詞が目的語）のみ。文頭の Once at their job は「一度仕事に着くと」という意味の分詞構文（Once being at their jobのbeingが省略された形）で、時を表す副詞句。文末の preferring 以下は主節の内容に付け加える形で「（月曜は仕事をがんばらなかった、）そしてその代わりに木・金に長く働くことを好んだ」という同時進行的な補足情報を提供している。つまりこの一文は「Once～副詞句」「主節（refused）」「付帯状況の分詞構文（preferring）」という3層のサンドイッチ構造になっており、それぞれが独立して読める部品だと意識すると格段に読みやすくなる。to make up for ~（～を埋め合わせるために）という不定詞の副詞的用法も、preferring以下の目的を説明する形で入れ子になっている。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      一度仕事に着くと、平均的なヴィクトリア朝の労働者は週の最初の日に懸命に働くことを拒み、そのゆるい始まりを埋め合わせるために木曜日か金曜日により長い時間働くことを好んだ。
+      <div class="vocab-item"><span class="vocab-word en">once ~</span> - いったん～すると（時の分詞構文／接続詞）</div>
+      <div class="vocab-item"><span class="vocab-word en">refuse to do</span> - ～することを拒む</div>
+      <div class="vocab-item"><span class="vocab-word en">prefer to do（付帯状況の分詞構文）</span> - ～することを好んだ（主節と同時に起こる状況）</div>
+      <div class="vocab-item"><span class="vocab-word en">make up for ~</span> - ～を埋め合わせる</div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅲ CASE 2 ============ -->
+  <div class="sentence-block" data-case="3-2">
+    <div class="sentence-num">問題Ⅲ CASE 2｜SVO - 驚くべき発見（Paragraph3, ll.8-9）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w ADVP">From 1874 onwards</span>, <span class="w S">employers</span> <span class="w V">discovered</span>, <span class="w ADVP">much to their amazement</span>, <span class="cl-N">that shorter hours failed to reduce their profits</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      discovered と that節（discoveredの目的語）の間に、<strong>much to their amazement</strong>（彼らを大いに驚かせたことに）という挿入的な副詞句が割り込んでいる点が最大の読解ポイント。この挿入句を見た瞬間に一旦（　）でくくり、discovered that ~ という骨格を優先して読む姿勢が求められる。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格は employers discovered that ~（SVO、thatは名詞節）というシンプルな第3文型。much to one's amazement/surprise/delight などは「～にとって非常に驚いた（うれしい）ことに」という感情評価を表す慣用の副詞句で、文の途中に自由に挿入できる点が特徴。that節の内部は shorter hours failed to reduce their profits（SVO、fail to doで「～し損なう＝～しなかった」の婉曲表現）となっており、「労働時間を短くしても利益は減らなかった」という、経営者の予想に反する事実を表している。前段落までの「労働者側が時短を求めた」という流れと、この文の「経営者側が意外な発見をした」という視点の転換が、問題Ⅲ全体の論理構造（対立から歩み寄りへ）を理解する鍵になる。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      1874年以降、雇用主たちは、自分たちを大いに驚かせたことに、労働時間を短くしても利益は減らなかったということを発見した。
+      <div class="vocab-item"><span class="vocab-word en">much to one's amazement</span> - （人）を大いに驚かせたことに（挿入の副詞句）</div>
+      <div class="vocab-item"><span class="vocab-word en">fail to do</span> - ～しない、～し損なう</div>
+      <div class="vocab-item"><span class="vocab-word en">onwards</span> - （その時点）以降</div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅲ CASE 3 ============ -->
+  <div class="sentence-block" data-case="3-3">
+    <div class="sentence-num">問題Ⅲ CASE 3｜SVO - 交換された自由時間（trade A for B＋二重挿入句）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">The factory hand</span> <span class="w V">had</span>, <span class="w ADVP">in effect</span>, <span class="w V">traded</span> <span class="w O">a slow Monday</span>, <span class="w ADVP">with time for play and chat</span>, <span class="w ADVP">for a free Saturday afternoon</span> <span class="w ADJP">to do with as he or she pleased</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      <strong>trade A for B</strong>「AをBと交換する」という熟語が骨格だが、had と traded の間に in effect（実質的には）という挿入句、a slow Monday の直後に with time for play and chat（遊びやおしゃべりの時間を伴う）というもう一つの挿入句が入り込み、AとBの間が大きく引き離されている。この二重の挿入を乗り越えて trade A for B の骨格を見失わないことが最大のポイント。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格は The factory hand had traded A for B（過去完了＋trade A for B、SVO）。in effect は「事実上、実質的には」という評価を添える挿入副詞句で、traded の直前に置かれているため、had と traded を一旦つなげて読む必要がある。A（a slow Monday, with time for play and chat）とB（a free Saturday afternoon to do with as he or she pleased）は、それぞれ「失ったもの」と「得たもの」を表しており、この文は問題Ⅲ全体が描く「月曜のゆるさ」から「土曜の自由」への労働慣行の転換を、trade（交換）という一語に凝縮した象徴的な文になっている。to do with as he or she pleased（自分の好きなように過ごすための）という不定詞の形容詞的用法もa free Saturday afternoonにかかっており、CASE1で見た「月曜のゆるい始業」という導入部と、このCASE3が対になって問題Ⅲの結論を形作っている。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      工場労働者は実質的に、遊びやおしゃべりの時間を伴うゆるい月曜日を、自分の好きなように過ごせる自由な土曜の午後と交換したのだった。
+      <div class="vocab-item"><span class="vocab-word en">trade A for B</span> - AをBと交換する</div>
+      <div class="vocab-item"><span class="vocab-word en">in effect</span> - 実質的には、事実上</div>
+      <div class="vocab-item"><span class="vocab-word en">do with ~ as one pleases</span> - ～を自分の好きなように使う・過ごす</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 問題Ⅳ：トマトの汚名の歴史 -->
+  <!-- ============================================================ -->
+  <div class="legend" style="margin-top:34px;">
+    <h3>🍅 問題Ⅳ｜トマトはなぜ「毒」と呼ばれたのか</h3>
+    <div class="legend-items">
+      <div class="legend-item"><span style="color:var(--text-sub); font-size:0.92em;">16世紀の分類学者の誤解から、鉛中毒説、そして誤解を解いた1597年の書物まで──トマトの評判が変わっていく歴史から、重要構文を4つ選びました。</span></div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅳ CASE 1 ============ -->
+  <div class="sentence-block" data-case="4-1">
+    <div class="sentence-num">問題Ⅳ CASE 1｜SVC - トマトの汚名の正体（強調疑問文が主語）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      But <span class="cl-N">what really did the tomato in</span>, <span class="w ADVP">according to Smith's research</span>, <span class="w V">was</span> <span class="w C">John Gerard's 1597 publication of his Herbal, a history of plants</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      what節（What really did the tomato in）全体がこの文の<strong>主語</strong>であるという構造把握が最大の関門。ここでのdidは強調のdo（do＋動詞の原形）ではなく、<strong>do A in</strong>「Aをだめにする、Aの息の根を止める」という句動詞の過去形。したがってthe tomatoはこのdid inの目的語であり、what（＝真犯人は何か）が意味上の主語として問いかけられている。主節のVはwas、Cが John Gerard's 1597 publication...という、疑問文の形をした名詞節が主語になる、大学入試最上級の難構文。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格は [What really did the tomato in] was [John Gerard's...publication]（S＝V＝C）という、いわゆる疑似分裂文（pseudo-cleft sentence）の一種。「トマトを本当にだめにしたもの」＝「ジェラードの1597年の出版物」という等式関係を作っている。according to Smith's research は挿入的な副詞句で、情報の出典を示すのみなので、いったん（　）に入れて読んでよい。この文は設問4（下線部(エ) what really did the tomato in の言い換え）に直結しており、選択肢では「what determined tomatoes' bad reputation（トマトの悪評を決定づけたもの）」のように、did A inを「評判を決定づけた」と平易な語に言い換えるパターンが定番。didを強調構文の一部（It is/was ~ that）と混同しないことが、正答への最短ルート。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      しかし、スミスの研究によれば、トマトを本当にだめにしたのは、ジョン・ジェラードが1597年に出版した『本草書』という植物の歴史書であった。
+      <div class="vocab-item"><span class="vocab-word en">do A in</span> - Aをだめにする、Aの評判を落とす（句動詞）</div>
+      <div class="vocab-item"><span class="vocab-word en">according to ~</span> - ～によれば</div>
+      <div class="vocab-item"><span class="vocab-word en">publication</span> - 出版物</div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅳ CASE 2 ============ -->
+  <div class="sentence-block" data-case="4-2">
+    <div class="sentence-num">問題Ⅳ CASE 2｜SVO - 分類がもたらした後遺症（動詞の名詞化構造）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">Mattioli's classification of the tomato as a mandrake</span> <span class="w V">had</span> <span class="w O">later consequences</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      classify A as B「AをBに分類する」という動詞表現が、classification of A as B という<strong>名詞句</strong>に姿を変えて主語になっている点が最重要。動詞のまま読もうとすると迷子になるので、「（人）の（Aを）（Bとしての）分類」という名詞のかたまりとして先に認識する必要がある。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格は S had O（第3文型）というごく短い文だが、主語 Mattioli's classification of the tomato as a mandrake の内部に「誰が（Mattioli's）」「何を（the tomato）」「何として（as a mandrake）」という動詞classifyの意味構造がそのまま畳み込まれている。法政大学のような論説文では、動詞を名詞化して主語に据える書き方（動名詞的名詞化）が非常に多く、これを素早く動詞文に開いて読めるかどうかが速読力の差になる。had later consequences（後々の結果をもたらした）は、次の文以降で展開される「トマト＝毒・淫らという評判」の伏線であり、この一文が段落全体の要約文（トピックセンテンス）として機能している点にも注目したい。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      マッティオリがトマトをマンドレイクとして分類したことは、後々の結果をもたらした。
+      <div class="vocab-item"><span class="vocab-word en">classify A as B</span> - AをBとして分類する</div>
+      <div class="vocab-item"><span class="vocab-word en">classification</span> - 分類（classifyの名詞形）</div>
+      <div class="vocab-item"><span class="vocab-word en">consequence</span> - （多くの場合悪い）結果</div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅳ CASE 3 ============ -->
+  <div class="sentence-block" data-case="4-3">
+    <div class="sentence-num">問題Ⅳ CASE 3｜SVO - 見過ごされた真犯人（セミコロンで結ばれる対比）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">No one</span> <span class="w V">made</span> <span class="w O">this connection</span> <span class="w ADVP">between tableware and poison</span> <span class="w ADVP">at the time</span>; <span class="w S">the tomato</span> <span class="w V">was picked</span> <span class="w C">as the cause for illness</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      <strong>make a connection between A and B</strong>「AとBを結びつけて考える」という熟語と、<strong>pick A as B</strong>「AをBとして選ぶ＝AにBの濡れ衣を着せる」という表現がセミコロン（；）を挟んで対比的に置かれている。「本当の原因（食器の鉛）」と「疑われた原因（トマト）」のズレが、この一文に凝縮されている。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      セミコロンは2つの独立節を「しかし・その結果」という論理でゆるく結ぶ記号であり、ここでは「誰も食器と毒を結びつけなかった」という事実と「（その結果）トマトが病気の原因として選ばれた」という結果が、順接的に並んでいる。前半のSVO（No one made this connection）は否定文であるのに対し、後半は the tomato was picked という受動態のSVCで、「主語が変わる（人々→トマト）」「態が変わる（能動→受動）」という2つの転換が同時に起きている点を見抜けるかが読解のポイント。この文は問題Ⅳ全体のテーマである「本当の原因（鉛中毒）」対「濡れ衣（トマト＝毒）」という対立構造を一文で要約する、いわば結論文にあたる。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      当時、誰も食器と毒とのこの関連に気づかなかった。トマトが病気の原因として選ばれてしまったのである。
+      <div class="vocab-item"><span class="vocab-word en">make a connection between A and B</span> - AとBを結びつけて考える</div>
+      <div class="vocab-item"><span class="vocab-word en">pick A as B</span> - AをBとして選ぶ（＝Aに濡れ衣を着せる）</div>
+      <div class="vocab-item"><span class="vocab-word en">at the time</span> - 当時（は）</div>
+    </div>
+  </div>
+
+  <!-- ============ 問題Ⅳ CASE 4 ============ -->
+  <div class="sentence-block" data-case="4-4">
+    <div class="sentence-num">問題Ⅳ CASE 4｜SV - 200年続いた誤解（自動詞prevailと持続の副詞句）</div>
+    <div class="controls">
+      <button class="ctrl-btn layer-btn active" data-layer="0">白文</button>
+      <button class="ctrl-btn layer-btn" data-layer="1">① S・V</button>
+      <button class="ctrl-btn layer-btn" data-layer="2">② O・C</button>
+      <button class="ctrl-btn layer-btn" data-layer="3">③ 句（形容詞句・副詞句）</button>
+      <div class="ctrl-sep"></div>
+      <button class="ctrl-btn clause-toggle">節に下線</button>
+    </div>
+    <div class="english-sentence en lv0">
+      <span class="w S">Gerard's opinion of the tomato</span> <span class="w V">prevailed</span> <span class="w ADVP">in Britain and in the British North American colonies</span> <span class="w ADVP">for over 200 years</span>.
+    </div>
+    <div class="section-label label-koko">🔴 ここが重要！</div>
+    <div class="section-body">
+      <strong>prevail</strong>（広く行き渡る、優勢である）は目的語を取らない自動詞であるため、この文はSVのみのシンプルな第1文型。in Britain and in the British North American colonies（場所）とfor over 200 years（期間）という2つの副詞句が、この「誤解の根深さ」を具体的なスケールで示している。
+    </div>
+    <div class="section-label label-logical">🟢 ロジカル・アイ（論理構造の読み解き）</div>
+    <div class="section-body alt">
+      骨格はS＋V（Gerard's opinion of the tomato prevailed）というごく短い第1文型。しかし主語 Gerard's opinion of the tomato（ジェラードのトマトに対する見解＝CASE1で見た「トマトの葉は毒だが実は無害」という説）が、200年以上も英国と植民地に広まっていたという歴史的スケールの大きさこそが、この文の伝えたい核心。前のCASE1・3で見た「濡れ衣」「見過ごされた真犯人」という個別のエピソードが、この文によって「長期にわたる社会全体の誤解」という大きな結論に収束していく。段落の最後に置かれる、いわゆる締めの一文（concluding sentence）としての役割も意識すると、論説文の構造全体が見えやすくなる。
+    </div>
+    <div class="section-label label-ja">🇯🇵 日本語訳</div>
+    <div class="section-body alt">
+      ジェラードのトマトに対する見解は、英国と英領北米植民地において200年以上にわたって広く信じられていた。
+      <div class="vocab-item"><span class="vocab-word en">prevail</span> - 広く行き渡る、優勢である（自動詞）</div>
+      <div class="vocab-item"><span class="vocab-word en">opinion of ~</span> - ～に対する見解</div>
+      <div class="vocab-item"><span class="vocab-word en">for over 200 years</span> - 200年以上にわたって</div>
+    </div>
+  </div>
+
+  <!-- Success Guide -->
+  <div class="success-guide">
+    <h2>🎓 法政大学合格への5文型マスター戦略</h2>
+
+    <div class="success-section">
+      <h3>1️⃣ なぜ5文型の理解が法政大学合格の鍵なのか</h3>
+      <ul>
+        <li><strong>長文読解の土台</strong>：法政大学の長文は複雑な構文が多く、5文型が見抜けないと正確に読めない</li>
+        <li><strong>誤読を防ぐ</strong>：主語・動詞を正確に特定できれば、選択肢の罠に引っかからない</li>
+        <li><strong>語順整序問題の基礎</strong>：法政大学特有の並べ替え問題は文型理解が必須</li>
+        <li><strong>MARCH全大学共通のスキル</strong>：明治・青学・立教・中央でも有効な普遍的技術</li>
+      </ul>
+    </div>
+
+    <div class="success-section">
+      <h3>2️⃣ 法政大学T日程の出題傾向（2026年度分析）</h3>
+      <ul>
+        <li><strong>問題Ⅰ〜Ⅳの題材</strong>：教育技術（MOOCs）、スポーツ現場のデータ活用、労働時間の歴史、トマトの汚名の歴史</li>
+        <li><strong>論説文・物語文・歴史エッセイ・食文化史の混在</strong>：文章の種類ごとに異なる読み方の切り替えが必要</li>
+        <li><strong>語彙レベル</strong>：英検準1級レベルの語彙が頻出</li>
+        <li><strong>特徴的な出題</strong>：語順整序（並べ替え）問題が各パッセージに出題</li>
+      </ul>
+    </div>
+
+    <div class="success-section">
+      <h3>3️⃣ この教材で学んだ法政大学頻出構文パターン</h3>
+      <ul>
+        <li><strong>間接疑問文（how＋形容詞/副詞）</strong>：how excited S was / how long it took to do など</li>
+        <li><strong>it takes 時間 to do</strong>：「～するのに（時間が）かかる」の形式主語構文</li>
+        <li><strong>not only A. also B（2文型の対比）</strong>：文をまたいだ呼応表現</li>
+        <li><strong>Having said that（分詞構文の譲歩）</strong>：「そうは言ったものの」で論理を転換</li>
+        <li><strong>be meant to do</strong>：「～するように意図されている」（否定形に注意）</li>
+        <li><strong>give up, but ~ keep ~ing</strong>：butで対比される2つの熟語表現</li>
+        <li><strong>関係副詞 where（抽象的な場面）</strong>：blended learningのような状況を先行詞に取る</li>
+        <li><strong>付帯状況の分詞構文（~ing）</strong>：preferring to do のように主節に同時進行の状況を添える</li>
+        <li><strong>挿入の副詞句</strong>：much to one's amazement/surprise など、文中に感情評価を差し込む表現</li>
+        <li><strong>疑似分裂文（what節が主語）</strong>：What really did O in was ~（do A in＝Aをだめにする）</li>
+        <li><strong>動詞の名詞化構造</strong>：classification of A as B のように動詞句が名詞句に姿を変えて主語になる</li>
+        <li><strong>whether節＋現在完了受動態</strong>：debates about whether ~／has been done（過去から現在への継続）</li>
+        <li><strong>challenge/enable/allow A to do</strong>：人を目的語に取り、to不定詞を補語とする第5文型の動詞群</li>
+        <li><strong>動名詞のみを目的語に取る動詞</strong>：picture/imagine/enjoy doing など</li>
+        <li><strong>trade A for B</strong>：AをBと交換する（挿入句をまたいで骨格を見抜く練習に最適）</li>
+      </ul>
+    </div>
+
+    <div class="success-section">
+      <h3>4️⃣ 法政大学特有の並べ替え問題攻略法</h3>
+      <ul>
+        <li><strong>Step 1: 文型を予測</strong>：空所の前後から SVO / SVOC などを推測</li>
+        <li><strong>Step 2: 動詞を見つける</strong>：選択肢の中から動詞（V）を特定</li>
+        <li><strong>Step 3: 熟語・慣用表現を確認</strong>：it takes ~ to do / be meant to do などの決まり文句</li>
+        <li><strong>重要</strong>：選択肢の記号と語句の対応を慎重に確認（ミスが多発するポイント）</li>
+      </ul>
+    </div>
+
+    <div class="success-section">
+      <h3>5️⃣ 5文型を見抜く実践テクニック（法政大学対策）</h3>
+      <ul>
+        <li><strong>Step 1: 動詞を探す</strong>：文の中心となる動詞（V）を最初に見つける</li>
+        <li><strong>Step 2: 修飾語句を一旦除く</strong>：関係詞節・分詞句・前置詞句は（ ）に入れる</li>
+        <li><strong>Step 3: 骨格だけで訳す</strong>：SV(O)(C)だけでまず意味を取る</li>
+        <li><strong>法政大学特有のコツ</strong>：長い主語（分詞や関係詞で修飾）に注意</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.sentence-block').forEach(function(block){
+  var sentence = block.querySelector('.english-sentence');
+  var layerBtns = block.querySelectorAll('.layer-btn');
+  var clauseBtn = block.querySelector('.clause-toggle');
+
+  layerBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var layer = btn.getAttribute('data-layer');
+      layerBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      sentence.classList.remove('lv0','lv1','lv2','lv3');
+      sentence.classList.add('lv' + layer);
+    });
+  });
+
+  clauseBtn.addEventListener('click', function(){
+    clauseBtn.classList.toggle('active');
+    sentence.classList.toggle('clauses-on');
+  });
+
+  // アコーディオン：ここが重要！／ロジカル・アイ／日本語訳（初期状態は閉じる）
+  var labels = block.querySelectorAll('.section-label');
+  labels.forEach(function(label){
+    var body = label.nextElementSibling;
+    label.addEventListener('click', function(){
+      var isOpen = label.classList.contains('open');
+      if(isOpen){
+        label.classList.remove('open');
+        body.classList.remove('open');
+      } else {
+        label.classList.add('open');
+        body.classList.add('open');
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
